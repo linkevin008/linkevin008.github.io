@@ -95,7 +95,7 @@
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border);
       border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-top: 56px; }
     .stat { background: var(--surface); padding: 18px 20px; }
-    .stat b { display: block; font-size: 26px; letter-spacing: -0.02em; }
+    .stat b { display: block; font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
     .stat span { color: var(--muted); font-size: 14px; }
 
     /* Sections */
@@ -187,7 +187,7 @@
           <p class="eyebrow">Software Development Engineer II · AWS · Seattle</p>
           <h1>Hi, I'm Kevin.<br />I build things 🙂</h1>
           <p class="lede">
-            I've launched two cloud services to general availability, from managed cloud databases to
+            I've launched two products to general availability, from managed cloud databases to
             AI agents. I enjoy working across the stack and picking up new technologies.
           </p>
           <div class="links">
@@ -209,10 +209,10 @@
       </div>
       <div class="wrap">
         <div class="stats" role="list">
-          <div class="stat" role="listitem"><b>$3.0M</b><span>in new ARR from projects I led</span></div>
-          <div class="stat" role="listitem"><b>2</b><span>cloud services launched to GA</span></div>
-          <div class="stat" role="listitem"><b>8,000+</b><span>production databases across 22 regions</span></div>
-          <div class="stat" role="listitem"><b>&lt;60s</b><span>automated failover for high-availability systems</span></div>
+          <div class="stat" role="listitem"><b data-to="3.0" data-decimals="1" data-prefix="$" data-suffix="M">$3.0M</b><span>in new ARR from projects I led</span></div>
+          <div class="stat" role="listitem"><b data-to="2">2</b><span>products launched to GA, and counting</span></div>
+          <div class="stat" role="listitem"><b data-to="8000" data-suffix="+">8,000+</b><span>production databases across 22 regions</span></div>
+          <div class="stat" role="listitem"><b data-from="300" data-to="60" data-prefix="&lt;" data-suffix="s">&lt;60s</b><span>automated failover for high-availability systems</span></div>
         </div>
       </div>
     </section>
@@ -352,6 +352,46 @@
       </div>
     </section>
   </main>
+
+  <script>
+    // Count each headline stat up (or down) to its value when it scrolls into view.
+    // The HTML already holds the final values, so without JS or with reduced motion nothing changes.
+    (function () {
+      var stats = document.querySelectorAll('.stat b[data-to]');
+      if (!stats.length || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      function render(el, value) {
+        var d = +(el.dataset.decimals || 0);
+        el.textContent = (el.dataset.prefix || '') +
+          value.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) +
+          (el.dataset.suffix || '');
+      }
+
+      function run(el) {
+        var from = +(el.dataset.from || 0), to = +el.dataset.to, start = null, duration = 1600;
+        function step(t) {
+          if (start === null) start = t;
+          var k = Math.min(1, (t - start) / duration);
+          var eased = 1 - Math.pow(1 - k, 3);
+          render(el, from + (to - from) * eased);
+          if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
+        });
+      }, { threshold: 0.6 });
+
+      stats.forEach(function (el) {
+        render(el, +(el.dataset.from || 0));
+        io.observe(el);
+      });
+    })();
+  </script>
 
   <footer>
     <div class="wrap">© 2026 Kevin Lin · Handwritten HTML, zero frameworks, one 🙂</div>

@@ -1,424 +1,361 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Kevin Lin</title>
-    <link rel="stylesheet" href="fontawesome-5.5/css/all.min.css" />
-    <link rel="stylesheet" href="slick/slick.css">
-    <link rel="stylesheet" href="slick/slick-theme.css">
-    <link rel="stylesheet" href="magnific-popup/magnific-popup.css">
-    <link rel="stylesheet" href="css/bootstrap.min.css" />
-    <link rel="stylesheet" href="css/templatemo-style.css" />
-    <!--
-	template from template mo
-  -->
-  <!-- TODO primary: add download CV button -->
-  </head>
-  <body>    
-    <!-- Hero section -->
-    <section id="hero" class="text-white tm-font-big tm-parallax">
-      <!-- Navigation -->
-      <nav class="navbar navbar-expand-md tm-navbar" id="tmNav">              
-        <div class="container">   
-          <div class="tm-next">
-              <a href="#hero" class="navbar-brand">Kevin Lin</a>
-          </div>             
-            
-          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fas fa-bars navbar-toggler-icon"></i>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ml-auto">
-              <li class="nav-item">
-                <!-- edit hrefs -->
-                  <a class="nav-link tm-nav-link" href="#introduction">About Me</a>
-              </li>
-              <li class="nav-item">
-                  <a class="nav-link tm-nav-link" href="#work">Experiences</a>
-              </li>
-              <li class="nav-item">
-                  <a class="nav-link tm-nav-link" href="#contact">Contact</a>
-              </li>                    
-            </ul>
-          </div>        
-        </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kevin Lin · Software Engineer</title>
+  <meta name="description" content="Kevin Lin, Software Development Engineer at Amazon Web Services building cloud infrastructure, GenAI agents and distributed systems." />
+  <meta property="og:title" content="Kevin Lin · Software Engineer" />
+  <meta property="og:description" content="SDE II at AWS. Cloud infrastructure, GenAI agents and large-scale distributed systems." />
+  <meta property="og:image" content="https://linkevin008.github.io/img/headshot.jpg" />
+  <meta property="og:url" content="https://linkevin008.github.io/" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232563eb'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='28' fill='white'>KL</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --faint: #94a3b8;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --chip: #f1f5f9;
+      --max: 880px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111a2e;
+        --text: #e2e8f0;
+        --muted: #a3b1c6;
+        --faint: #64748b;
+        --border: #1e293b;
+        --accent: #60a5fa;
+        --accent-soft: #172554;
+        --chip: #1a2540;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header.nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: saturate(180%) blur(10px);
+      -webkit-backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+    nav a { color: var(--muted); font-size: 15px; font-weight: 500; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 88px 0 64px; }
+    .hero .wrap { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+    .eyebrow { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; color: var(--accent); margin: 0 0 12px; }
+    h1 { font-size: clamp(36px, 6vw, 54px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 18px; }
+    .lede { font-size: 19px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+    .headshot {
+      width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
+      border: 4px solid var(--surface); box-shadow: 0 0 0 1px var(--border), 0 12px 32px rgba(15, 23, 42, .12);
+    }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 15px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: border-color .15s, transform .15s;
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #0b1120; } }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-top: 56px; }
+    .stat { background: var(--surface); padding: 18px 20px; }
+    .stat b { display: block; font-size: 26px; letter-spacing: -0.02em; }
+    .stat span { color: var(--muted); font-size: 14px; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    h2 { font-size: 14px; font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 500;
+      letter-spacing: .02em; color: var(--accent); margin: 0 0 28px; }
+    .about p { font-size: 17px; color: var(--muted); margin: 0 0 16px; max-width: 40em; }
+    .about p strong { color: var(--text); font-weight: 600; }
+
+    /* Experience */
+    .job { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 28px 0; border-top: 1px solid var(--border); }
+    .job:first-of-type { border-top: 0; padding-top: 0; }
+    .when { color: var(--faint); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 3px; }
+    .job h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+    .role { color: var(--muted); margin: 2px 0 14px; }
+    .team { font-weight: 600; font-size: 15px; margin: 18px 0 6px; }
+    .team:first-of-type { margin-top: 0; }
+    .job ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    .job li { margin: 6px 0; }
+    .job li::marker { color: var(--faint); }
+    .earlier { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .earlier li { display: grid; grid-template-columns: 112px 1fr; gap: 16px; }
+    .earlier .when { padding-top: 1px; }
+    .earlier b { color: var(--text); font-weight: 600; }
+    .earlier span.r { color: var(--muted); }
+
+    /* Projects */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 22px; color: var(--text); transition: border-color .15s, transform .15s; }
+    .card:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { margin: 0 0 6px; font-size: 17px; display: flex; justify-content: space-between; gap: 12px; }
+    .card h3 .arrow { color: var(--faint); font-weight: 400; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .chips li { background: var(--chip); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; color: var(--muted); }
+    .card .chips li { font-size: 12.5px; padding: 2px 10px; }
+    .skill-group { display: grid; grid-template-columns: 150px 1fr; gap: 24px; margin-bottom: 18px; }
+    .skill-group h3 { margin: 4px 0 0; font-size: 15px; color: var(--text); }
+
+    /* Contact */
+    .contact { text-align: center; padding: 72px 0 88px; }
+    .contact h2 { margin-bottom: 14px; }
+    .contact p.big { font-size: clamp(24px, 4vw, 32px); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 10px; }
+    .contact p.sub { color: var(--muted); margin: 0 auto 28px; max-width: 30em; text-wrap: balance; }
+    .contact .links { justify-content: center; }
+    footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--faint); font-size: 14px; text-align: center; }
+
+    @media (max-width: 720px) {
+      nav ul { gap: 16px; }
+      nav li.opt { display: none; }
+      .hero { padding: 48px 0 40px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+      .headshot { width: 120px; height: 120px; order: -1; }
+      .stats { grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
+      .job, .earlier li, .skill-group { grid-template-columns: 1fr; gap: 4px; }
+      .job { gap: 6px; }
+      .grid { grid-template-columns: 1fr; }
+      .wrap { padding: 0 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .card { transition: none; }
+      .btn:hover, .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top">Kevin Lin</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li class="opt"><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </nav>
-      
-      <div class="text-center tm-hero-text-container">
-        <div class="tm-hero-text-container-inner">
-            <h2 class="tm-hero-title">Welcome</h2>
-            <p class="tm-hero-subtitle">
-              My Software Engineering Profile
-              <br />
-            </p>
-        </div>        
-      </div>
+    </div>
+  </header>
 
-      <div class="tm-next tm-intro-next">
-        <a href="#introduction" class="text-center tm-down-arrow-link">
-          <i class="fas fa-3x fa-caret-down tm-down-arrow"></i>
-        </a>
-      </div>      
-    </section>
-
-    <section id="introduction" class="tm-section-pad-top">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-6">
-            <img src="img/main.jpeg" alt="Image" class="img-fluid tm-intro-img" />
-          </div>
-          <div class="col-lg-6">
-            <div class="tm-intro-text-container">
-                <h2 class="tm-text-primary mb-4 tm-section-title">A little about me...</h2>
-                <p class="mb-4 tm-intro-text">
-                  My name is Kevin Lin.
-                  <br/><br/>
-                  I graduated McGill University with a major in Software Engineering and a minor in
-                  Microbiology and Immunology. I have a strong passion for technology as well as medicine.
-                  <br/><br/>
-                  In my freetime, I like to golf, relax with friends, and learn something new.
-                  <br/><br/>
-                  I originally entered university with the intention of studying Chemical Engineering, but 
-                  at the end of it all I decided to puruse the amazing field of technology.
-              </p>
-              <!-- button for "read more" -->
-                <!-- <div class="tm-next">
-                  <a href="#work" class="tm-intro-text tm-btn-primary">Read More</a>
-                </div> -->
-            </div>
-          </div>
-        </div>
-        
-        
-        <section id="work" div class="row tm-section-pad-top">
-          <div class=exp-banner>
-            <h2 class="tm-text-primary exp-title mb-4">Experiences</h2>
-          </div>
-          <div class="exp-container">
-            <div class="Logo" >
-              <img src="img/hurb.PNG" alt="Image" class="experience-logo"/>
-            </div>
-            <div class="Text">
-              <h4 class="text-center tm-text-primary mb-4">Hurb inc. (Dro)</h4>
-              <p>
-                <span style="color:black;">September 2020 - December 2020</span>
-              </br>
-              This was a remote position at an early start-up business. My responsibilities included 
-              planning and executing work flows to a relatively inexperienced team. Some other tasks I was 
-              in charge of were managing AWS instances and databases, deploying and maintaining 
-              a WordPress site (that used WooCommerce for e-commerce capabilities), and 
-              designing a new custom website. At the end of my term, the start-up 
-              was able to start processing online orders and began to attract more attention.
-              </p>
-            </div>
-          </div>
-
-          <div class="exp-container">
-            <div class="Logo" >
-              <img src="img/IBM.jpg" alt="Image" class="experience-logo"/>
-            </div>
-            <div class="Text">
-              <h4 class="text-center tm-text-primary mb-4">International Business Machines (IBM)</h4>
-              <p>
-                <span style="color:black;">January 2020 - April 2020</span>
-              </br>
-                I worked alongside the Planning Analytics team to release the first Planning Analytics Welcome 
-                offering as well as making it entirely digital. My responsibilities involved configuring the 
-                deployments with the proper properties to allow the most efficient release and set up, 
-                as well as resolving either frontend or backend issues picked up by the testing team. 
-              </p>
-            </div>
-          </div>
-
-          <div class="exp-container">
-            <div class="Logo" >
-              <img src="img/brightsprings.png" alt="Image" class="experience-logo"/>
-            </div>
-            <div class="Text">
-              <h4 class="text-center tm-text-primary mb-4">BrightSprings Health Services</h4>
-              <p>
-                <span style="color:black;">July 2019 - September 2019</span>
-              </br>
-              At this opportunity I shadowed and assisted the IT team at BrightSprings 
-              and PharMerica. My responsibilities included writing new automated queries to 
-              assist with database inquiries as well as other database - frontend operations.  
-              </p>
-            </div>
-          </div>
-        
-      </div>
-    </section>
-    <!-- <section id="work" class="tm-section-pad-top">
-      <div class="container tm-container-gallery">
-        <div class="row">
-          <div class="text-center col-12">
-              <h2 class="tm-text-primary tm-section-title mb-4">Exper</h2>
-              <p class="mx-auto tm-work-description">
-                "Curabitur ac orci ac lorem blandit volutpat. Sed ac sodales nibh, ut
-                porttitor elit. Sed id dui mi. Vestibulum ante ipsum primis in faucibus
-                orci luctus et ultrices posuere cubilia."
-              </p>
-          </div>            
-        </div>
-        <div class="row">
-            <div class="col-12">
-                <div class="mx-auto tm-gallery-container">
-                    <div class="grid tm-gallery">
-                      <a href="img/gallery-img-01.jpg">
-                        <figure class="effect-honey tm-gallery-item">
-                          <img src="img/gallery-tn-01.jpg" alt="Image" class="img-fluid">
-                          <figcaption>
-                            <h2><i>Dreamy <span>Honey</span> Now</i></h2>
-                          </figcaption>
-                        </figure>
-                      </a>
-                      <a href="img/gallery-img-02.jpg">
-                        <figure class="effect-honey tm-gallery-item">
-                          <img src="img/gallery-tn-02.jpg" alt="Image" class="img-fluid">
-                          <figcaption>
-                            <h2><i>Second <span>Honey</span> Now</i></h2>
-                          </figcaption>
-                        </figure>
-                      </a>
-                      <a href="img/gallery-img-03.jpg">
-                        <figure class="effect-honey tm-gallery-item">
-                          <img src="img/gallery-tn-03.jpg" alt="Image" class="img-fluid">
-                          <figcaption>
-                            <h2><i>Third <span>Honey</span> Now</i></h2>
-                          </figcaption>
-                        </figure>
-                      </a>
-                      <a href="img/gallery-img-04.jpg">
-                        <figure class="effect-honey tm-gallery-item">
-                          <img src="img/gallery-tn-04.jpg" alt="Image" class="img-fluid">
-                          <figcaption>
-                            <h2><i>Dreamy <span>Honey</span> Now</i></h2>
-                          </figcaption>
-                        </figure>
-                      </a>
-                      <a href="img/gallery-img-05.jpg">
-                        <figure class="effect-honey tm-gallery-item">
-                          <img src="img/gallery-tn-05.jpg" alt="Image" class="img-fluid">
-                          <figcaption>
-                            <h2><i>Fifth <span>Honey</span> Now</i></h2>
-                          </figcaption>
-                        </figure>
-                      </a>
-                      <a href="img/gallery-img-06.jpg">
-                        <figure class="effect-honey tm-gallery-item">
-                          <img src="img/gallery-tn-06.jpg" alt="Image" class="img-fluid">
-                          <figcaption>
-                            <h2><i>Sixth <span>Honey</span> Now</i></h2>
-                          </figcaption>
-                        </figure>
-                      </a>
-                      <a href="img/gallery-img-01.jpg">
-                        <figure class="effect-honey tm-gallery-item">
-                          <img src="img/gallery-tn-01.jpg" alt="Image" class="img-fluid">
-                          <figcaption>
-                            <h2><i>Dreamy <span>Honey</span> Now</i></h2>
-                          </figcaption>
-                        </figure>
-                      </a>
-                      <a href="img/gallery-img-02.jpg">
-                        <figure class="effect-honey tm-gallery-item">
-                          <img src="img/gallery-tn-02.jpg" alt="Image" class="img-fluid">
-                          <figcaption>
-                            <h2><i>Eighth <span>Honey</span> Now</i></h2>
-                          </figcaption>
-                        </figure>
-                      </a>
-                    </div>
-                </div>                
-            </div>        
-          </div>
-      </div>
-    </section> -->
-
-    <!-- Contact -->
-    <section id="contact" class="tm-section-pad-top tm-parallax-2">
-      <div class="container tm-container-contact">
-        <div class="row">
-            <div class="col-12">
-                <h2 class="mb-4 tm-section-title">Contact</h2>
-                <div class="mb-5 tm-underline">
-                  <div class="tm-underline-inner"></div>
-                </div>
-            </div>
-            <div class="col-sm-12 col-md-6 d-flex align-items-center tm-contact-item">
-              <a href="mailto:linkevin008@gmail.com" class="tm-contact-item-link">
-                  <i class="fas fa-3x fa-envelope mr-4"></i>
-                  <span class="mb-0">linkevin008@gmail.com</span>
-              </a>              
-            </div>
-            <!-- add linkedin and github links? -->
-            <!-- <div class="col-sm-12 col-md-6 d-flex align-items-center tm-contact-item">
-              <a href="https://www.google.com/maps" class="tm-contact-item-link">
-                  <i class="fas fa-3x fa-map-marker-alt mr-4"></i>
-                  <span class="mb-0">Location on Maps</span>
-              </a>              
-            </div> -->
-        </div>
-      </div>
-      <footer class="text-center small tm-footer">
-          <p class="mb-0">
-            Design from Template Mo
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Software Development Engineer II · AWS · Seattle</p>
+          <h1>Hi, I'm Kevin.<br />I build things 🙂</h1>
+          <p class="lede">
+            I'm a software engineer who has shipped production systems across cloud infrastructure,
+            distributed backends and AI agents. I enjoy working across the stack and picking up
+            new technologies.
           </p>
-        </footer>
+          <div class="links">
+            <a class="btn primary" href="mailto:linkevin008@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4 7.3V17h16V7.3l-8 4.9Zm7.1-5.2H4.9L12 11.3 19.1 7Z"/></svg>
+              Email me
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/linkevin008/" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              LinkedIn
+            </a>
+            <a class="btn" href="https://github.com/linkevin008" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.57v-2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3Z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <img class="headshot" src="img/headshot.jpg" alt="Kevin Lin" width="200" height="200" />
+      </div>
+      <div class="wrap">
+        <div class="stats" role="list">
+          <div class="stat" role="listitem"><b>$3.0M</b><span>in new ARR from projects I led</span></div>
+          <div class="stat" role="listitem"><b>100x</b><span>user growth scaled at sub-second latency</span></div>
+          <div class="stat" role="listitem"><b>66%</b><span>faster results with AI agents I built</span></div>
+          <div class="stat" role="listitem"><b>70%</b><span>less manual deployment work through automation</span></div>
+        </div>
+      </div>
     </section>
-    <script src="js/jquery-1.9.1.min.js"></script>     
-    <script src="slick/slick.min.js"></script>
-    <script src="magnific-popup/jquery.magnific-popup.min.js"></script>
-    <script src="js/jquery.singlePageNav.min.js"></script>     
-    <script src="js/bootstrap.min.js"></script> 
-    <script>
 
-      function getOffSet(){
-        var _offset = 450;
-        var windowHeight = window.innerHeight;
+    <section id="about" class="about">
+      <div class="wrap">
+        <h2>// about</h2>
+        <p>
+          I'm a software engineer at <strong>Amazon Web Services</strong> in Seattle. My core is
+          <strong>cloud infrastructure</strong>: distributed systems, high availability and automation.
+          Lately I've been building <strong>AI agents</strong> that turn natural-language requests into
+          multi-step backend workflows.
+        </p>
+        <p>
+          I like understanding how whole systems fit together, and in my spare time I build side
+          projects in Swift and Go.
+        </p>
+        <p>
+          I studied <strong>Software Engineering at McGill University</strong> with a minor in Microbiology
+          and Immunology, after starting out in Chemical Engineering.
+        </p>
+        <p>Away from the keyboard, I play golf and spend time with friends.</p>
+      </div>
+    </section>
 
-        if(windowHeight > 500) {
-          _offset = 400;
-        } 
-        if(windowHeight > 680) {
-          _offset = 300
-        }
-        if(windowHeight > 830) {
-          _offset = 210;
-        }
+    <section id="experience">
+      <div class="wrap">
+        <h2>// where I've built things</h2>
 
-        return _offset;
-      }
+        <article class="job">
+          <div class="when">Feb 2022 – Present</div>
+          <div>
+            <h3>Amazon Web Services</h3>
+            <p class="role">Software Development Engineer (SDE I → SDE II)</p>
 
-      function setParallaxPosition($doc, multiplier, $object){
-        var offset = getOffSet();
-        var from_top = $doc.scrollTop(),
-          bg_css = 'center ' +(multiplier * from_top - offset) + 'px';
-        $object.css({"background-position" : bg_css });
-      }
+            <p class="team">Amazon Bio Discovery</p>
+            <ul>
+              <li>Built an AI agent interface and MCP tools on Bedrock AgentCore that chain multi-step backend APIs from natural-language requests, cutting time-to-result by 66%.</li>
+              <li>Scaled elastic compute on ECS and Lambda to sustain 100x user growth at sub-second latency from beta to GA.</li>
+              <li>Built a SageMaker training pipeline with Step Functions scheduling for fine-tuning custom generative models.</li>
+              <li>Owned on-call for a 15-service fleet: dashboards, alarms, RCAs and runbook automation.</li>
+            </ul>
 
-      // Parallax function
-      // Adapted based on https://codepen.io/roborich/pen/wpAsm        
-      var background_image_parallax = function($object, multiplier, forceSet){
-        multiplier = typeof multiplier !== 'undefined' ? multiplier : 0.5;
-        multiplier = 1 - multiplier;
-        var $doc = $(document);
-        // $object.css({"background-attatchment" : "fixed"});
+            <p class="team">Relational Database Service (RDS)</p>
+            <ul>
+              <li>Launched and scaled RDS Custom for Oracle across 22 regions and 8,000+ database instances.</li>
+              <li>Designed and shipped a multitenant database architecture and API, driving $3.0M ARR.</li>
+              <li>Built a self-healing remediation engine in Java that restores instances to their last known-good configuration with zero data loss.</li>
+              <li>Architected high-availability failover with synchronous replication and sub-60-second recovery.</li>
+              <li>Automated CDK/CloudFormation pipelines with integration and security testing, removing 70% of manual deployment steps.</li>
+            </ul>
+          </div>
+        </article>
 
-        if(forceSet) {
-          setParallaxPosition($doc, multiplier, $object);
-        } else {
-          $(window).scroll(function(){          
-            setParallaxPosition($doc, multiplier, $object);
-          });
-        }
-      };
+        <article class="job">
+          <div class="when">May 2021 – Jan 2022</div>
+          <div>
+            <h3>OpenBet</h3>
+            <p class="role">Integration Engineer · Burnaby, BC</p>
+            <ul>
+              <li>Integrated payment platforms and authentication services into bespoke web applications for 5 clients.</li>
+              <li>Deployed system upgrades while keeping 99.95% availability across client sites.</li>
+            </ul>
+          </div>
+        </article>
 
-      var background_image_parallax_2 = function($object, multiplier){
-        multiplier = typeof multiplier !== 'undefined' ? multiplier : 0.5;
-        multiplier = 1 - multiplier;
-        var $doc = $(document);
-        $object.css({"background-attachment" : "fixed"});
-        $(window).scroll(function(){
-          var firstTop = $object.offset().top,
-              pos = $(window).scrollTop(),
-              yPos = Math.round((multiplier * (firstTop - pos)) - 186);              
+        <article class="job">
+          <div class="when">2019 – 2020</div>
+          <div>
+            <h3>The early days</h3>
+            <ul class="earlier" style="margin-top:10px">
+              <li><span class="when">Sep – Dec 2020</span><span><b>Hurb Inc.</b> <span class="r">· Software Development Engineer (part-time)</span></span></li>
+              <li><span class="when">Jan – Apr 2020</span><span><b>IBM</b> <span class="r">· Cloud Backend Developer (co-op)</span></span></li>
+              <li><span class="when">Jul – Sep 2019</span><span><b>BrightSprings Health Services</b> <span class="r">· Software Engineer Intern</span></span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
 
-          var bg_css = 'center ' + yPos + 'px';
+    <section id="projects">
+      <div class="wrap">
+        <h2>// side quests</h2>
+        <div class="grid">
+          <a class="card" href="https://github.com/linkevin008/SimpleOperatingSystem" rel="noopener">
+            <h3>Simple Operating System <span class="arrow" aria-hidden="true">↗</span></h3>
+            <p>A small operating system written in C, covering the core building blocks of an OS.</p>
+            <ul class="chips"><li>C</li><li>Systems</li></ul>
+          </a>
+          <a class="card" href="https://github.com/linkevin008/PackageHub" rel="noopener">
+            <h3>PackageHub <span class="arrow" aria-hidden="true">↗</span></h3>
+            <p>UOttaHack 3 entry for the InnovaPost challenge on improving the package delivery experience.</p>
+            <ul class="chips"><li>JavaScript</li><li>Hackathon</li></ul>
+          </a>
+          <a class="card" href="https://github.com/linkevin008/conu2020" rel="noopener">
+            <h3>ConUHacks 2020 <span class="arrow" aria-hidden="true">↗</span></h3>
+            <p>Built for the Octave Group challenge at ConUHacks 2020.</p>
+            <ul class="chips"><li>HTML</li><li>Hackathon</li></ul>
+          </a>
+          <a class="card" href="https://github.com/linkevin008/MouseMaze" rel="noopener">
+            <h3>Mouse Maze <span class="arrow" aria-hidden="true">↗</span></h3>
+            <p>A maze-solving project where a mouse finds its way out.</p>
+            <ul class="chips"><li>Java</li><li>Algorithms</li></ul>
+          </a>
+        </div>
+      </div>
+    </section>
 
-          $object.css({"background-position" : bg_css });
-        });
-      };
-      
-      $(function(){
-        // Hero Section - Background Parallax
-        background_image_parallax($(".tm-parallax"), 0.30, false);
-        background_image_parallax_2($("#contact"), 0.80);   
-        
-        // Handle window resize
-        window.addEventListener('resize', function(){
-          background_image_parallax($(".tm-parallax"), 0.30, true);
-        }, true);
+    <section id="skills">
+      <div class="wrap">
+        <h2>// tools of the trade</h2>
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="chips"><li>Java</li><li>Python</li><li>TypeScript</li><li>SQL</li><li>Bash</li><li>C</li><li>OCaml</li><li>HTML/CSS</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Systems</h3>
+          <ul class="chips"><li>Distributed systems</li><li>REST APIs</li><li>Microservices</li><li>SQL &amp; NoSQL</li><li>Infrastructure as code</li><li>CI/CD</li><li>Observability</li><li>Docker</li><li>Kubernetes</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>AWS</h3>
+          <ul class="chips"><li>Lambda</li><li>ECS</li><li>Step Functions</li><li>DynamoDB</li><li>RDS</li><li>S3</li><li>EC2</li><li>IAM</li><li>SQS / SNS</li><li>CloudWatch</li><li>CDK</li><li>CloudFormation</li><li>SageMaker</li><li>Bedrock</li></ul>
+        </div>
+      </div>
+    </section>
 
-        // Detect window scroll and update navbar
-        $(window).scroll(function(e){          
-          if($(document).scrollTop() > 120) {
-            $('.tm-navbar').addClass("scroll");
-          } else {
-            $('.tm-navbar').removeClass("scroll");
-          }
-        });
-        
-        // Close mobile menu after click 
-        $('#tmNav a').on('click', function(){
-          $('.navbar-collapse').removeClass('show'); 
-        })
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>// say hi</h2>
+        <p class="big">Let's build something.</p>
+        <p class="sub">I'm always happy to talk about interesting problems. Email is the fastest way to reach me.</p>
+        <div class="links">
+          <a class="btn primary" href="mailto:linkevin008@gmail.com">linkevin008@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/linkevin008/" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/linkevin008" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        // Scroll to corresponding section with animation
-        $('#tmNav').singlePageNav();        
-        
-        // Add smooth scrolling to all links
-        // https://www.w3schools.com/howto/howto_css_smooth_scroll.asp
-        $("a").on('click', function(event) {
-          if (this.hash !== "") {
-            event.preventDefault();
-            var hash = this.hash;
-
-            $('html, body').animate({
-              scrollTop: $(hash).offset().top
-            }, 400, function(){
-              window.location.hash = hash;
-            });
-          } // End if
-        });
-
-        // Pop up
-        $('.tm-gallery').magnificPopup({
-          delegate: 'a',
-          type: 'image',
-          gallery: { enabled: true }
-        });
-
-        // Gallery
-        $('.tm-gallery').slick({
-          dots: true,
-          infinite: false,
-          slidesToShow: 5,
-          slidesToScroll: 2,
-          responsive: [
-          {
-            breakpoint: 1199,
-            settings: {
-              slidesToShow: 4,
-              slidesToScroll: 2
-            }
-          },
-          {
-            breakpoint: 991,
-            settings: {
-              slidesToShow: 3,
-              slidesToScroll: 2
-            }
-          },
-          {
-            breakpoint: 767,
-            settings: {
-              slidesToShow: 2,
-              slidesToScroll: 1
-            }
-          },
-          {
-            breakpoint: 480,
-            settings: {
-              slidesToShow: 1,
-              slidesToScroll: 1
-            }
-          }
-        ]
-        });
-      });
-    </script>
-  </body>
+  <footer>
+    <div class="wrap">© 2026 Kevin Lin · Handwritten HTML, zero frameworks, one 🙂</div>
+  </footer>
+</body>
 </html>
